@@ -1,0 +1,41 @@
+-- ① 求供应工程J1零件的供应商号码SNO
+SELECT SNO
+FROM SPJ
+WHERE JNO='J1';
+
+-- ② 求供应工程J1零件P1的供应商号码SNO
+SELECT SNO
+FROM SPJ
+WHERE JNO='J1' AND PNO='P1';
+
+-- ③ 求供应工程J1红色零件的供应商号码SNO
+SELECT SNO
+FROM SPJ,P
+WHERE JNO='J1'
+  AND SPJ.PNO=P.PNO
+  AND COLOR='红';
+
+-- ④ 求没有使用天津供应商生产的红色零件的工程号JNO
+SELECT JNO
+FROM J
+WHERE NOT EXISTS
+  (SELECT *
+   FROM SPJ,S,P
+   WHERE SPJ.JNO=J.JNO
+     AND SPJ.SNO=S.SNO
+     AND SPJ.PNO=P.PNO
+     AND S.CITY='天津'
+     AND P.COLOR='红');
+
+-- ⑤ 求至少用了供应商S1所供应的全部零件的工程号JNO
+SELECT DISTINCT JNO
+FROM SPJ SPJZ
+WHERE NOT EXISTS
+  (SELECT *
+   FROM SPJ SPJX
+   WHERE SNO='S1'
+     AND NOT EXISTS
+       (SELECT *
+        FROM SPJ SPJY
+        WHERE SPJY.PNO=SPJX.PNO
+          AND SPJY.JNO=SPJZ.JNO));
