@@ -4,6 +4,7 @@ Thumbs.db
 .pytest_cache/
 __pycache__/
 *.py[cod]
+.obsidian/
 
 # 仅管理 实验/、Note/、作业/，忽略其余课程资料目录
 /参考书/
